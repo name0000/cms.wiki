@@ -4,11 +4,8 @@ It contains all URL mapping rules and defines what controller methods are applie
  
 
 `
-// item page
 Router::route('/([0-9]+)/([^/]+)', function($id, $artist_name) use($controller){
-
-	$controller -> itemPage($id, $artist_name);
-
+     $controller -> itemPage($id, $artist_name);
 });
 `
 
