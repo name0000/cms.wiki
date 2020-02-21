@@ -4,10 +4,11 @@ It contains all URL mapping rules and defines what controller methods are applie
 
 Example:
 ```
-Router::route('/([0-9]+)/([^/]+)', function($id, $artist_name) use($controller){
-     $controller -> itemPage($id, $artist_name);
+Router::route('/([0-9]+)/([^/]+)', function($id, $item_name) use($controller){
+     $controller -> itemPage($id, $item_name);
 });
 ```
+The result of regex will be passed to $id and $item_name. To be specific ([0-9]+) goes to $id, ([^/]+) - to $item_name. These arguments are passed to itemPage() method of the controller.
 
 * Controller - /app/src/controller.php
 Contains list of me
