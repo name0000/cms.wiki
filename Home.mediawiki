@@ -1,11 +1,12 @@
+I assume that you already know that is [MVC https://www.guru99.com/php-mvc-frameworks.html]  
+
 Most of the time you'll be working with these files: 
 
 * Router - /app/public/index.php 
-It contains all URL mapping rules and defines what controller methods are applied for each of the rules. Usually one rule corresponds to one type of website pages. Also each rule triggers one controller method.
+It contains all URL mapping rules and defines what controller methods are applied for each of the rules. Usually one rule corresponds to one type of website pages. Also each rule triggers one controller method:
 
 
 ```
-Example:
 Router::route('/([0-9]+)/([^/]+)', function($id, $item_name) use($controller){
      $controller -> itemPage($id, $item_name);
 });
@@ -14,4 +15,10 @@ The result of regex will be passed to $id and $item_name. To be specific ([0-9]+
 
 
 * Controller - /app/src/controller.php
-Contains list of me
+Contains list of methods that: 
+a) trigger database requests 
+b) manage the result of database queries
+c) passing data to view files
+
+* Model - /app/src/model.php
+Contains list of methods with SQL queries that are used to retrieve data from the app database. 
