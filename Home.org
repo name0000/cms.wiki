@@ -1,10 +1,12 @@
-I assume that you already know that is [MVC https://www.guru99.com/php-mvc-frameworks.html]  
+I assume that you already know that is MVC - [[https://www.guru99.com/php-mvc-frameworks.html]]. In short MVC is implemented in web apps to escape spaghetti code, make it more readable and convenient to work with.
 
 Most of the time you'll be working with these files: 
 
+* Config file - /app/src/config.php
+The only config in the app. 
+
 * Router - /app/public/index.php 
 It contains all URL mapping rules and defines what controller methods are applied for each of the rules. Usually one rule corresponds to one type of website pages. Also each rule triggers one controller method:
-
 
 ```
 Router::route('/([0-9]+)/([^/]+)', function($id, $item_name) use($controller){
@@ -12,7 +14,6 @@ Router::route('/([0-9]+)/([^/]+)', function($id, $item_name) use($controller){
 });
 ```
 The result of regex will be passed to $id and $item_name. To be specific ([0-9]+) goes to $id, ([^/]+) - to $item_name. These arguments are passed to itemPage() method of the controller.
-
 
 * Controller - /app/src/controller.php
 Contains list of methods that: 
@@ -22,3 +23,11 @@ c) passing data to view files
 
 * Model - /app/src/model.php
 Contains list of methods with SQL queries that are used to retrieve data from the app database. 
+
+* Views - /app/src/views
+Views are built with Twig [https://twig.symfony.com/] structuring data received from the Controller.
+
+* Data Loading - /app/loader/i.php
+Contains mechanisms for scraping data from urls specified in /app/loader/source_lists/list.txt
+Uses Guzzle for http queries and hQuery [https://github.com/duzun/hQuery.php] for parsing html.
+Inserting data to the database is implemented with methods in /app/loader/db.class.php file
